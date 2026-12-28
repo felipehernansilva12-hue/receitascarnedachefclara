@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the sales landing page in the index route, with section anchors rather than separate pages, because it is one continuous sales narrative.
+- Store media as imported Lovable Assets JSON pointers, because reference originals are not website content.
+- Define the forest-green, cream and gold visual system in styles.css; use semantic tokens in components to keep every section consistent.
+- Keep checkout unconnected until a real URL is supplied; never simulate a completed payment.
