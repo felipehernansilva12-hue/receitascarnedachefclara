@@ -1,6 +1,6 @@
 # Chef Clara — tarefas
-- [x] Recriar mockups do livro, páginas internas e três extras.
-- [ ] Montar a página de vendas com todas as seções e movimento suave.
-- [ ] Conferir desktop, celular, imagens, FAQ e botões.
-- [ ] Conectar botões ao checkout real — aguarda o link do usuário.
+- [x] Atualizar faixa, título e descrição inicial.
+- [x] Apresentar os três passos com imagens e conexão com o livro.
+- [x] Conectar todos os botões de compra ao checkout fornecido.
+- [x] Conferir desktop e celular.
 - [ ] Substituir espaços de prova social — aguarda prints reais do usuário.

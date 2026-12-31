@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, ChefHat, Check, CircleCheck, Clock3, Download, Gift, Heart, Leaf, LockKeyhole, MessageCircle, Pause, Play, ShieldCheck, Sparkles, Utensils, Wallet } from 'lucide-react';
+import { ArrowRight, BookOpen, ChefHat, Check, CircleCheck, Clock3, Gift, Heart, Leaf, LockKeyhole, MessageCircle, Pause, Play, ShieldCheck, Utensils, Wallet } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import cut from '@/assets/chef-cut.webp.asset.json';
+import prep from '@/assets/chef-prep.webp.asset.json';
+import cook from '@/assets/chef-cook.webp.asset.json';
 import hero from '@/assets/chef-hero.webp.asset.json';
 import butcher from '@/assets/chef-butcher.webp.asset.json';
 import sauces from '@/assets/chef-sauces.webp.asset.json';
@@ -34,6 +36,7 @@ export const Route = createFileRoute('/')({
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }), component: Home,
 });
+const checkoutUrl = 'https://pay.wiapy.com/2AJhOlwqVSo';
 const pages = [
   ['Acém na pressão', pageBeef], ['Paleta assada', pageShoulder], ['Músculo com legumes', pageShank], ['Peito bovino desfiado', pageBrisket], ['Almôndegas ao molho', pageMeatballs], ['Sobrecoxa dourada', pageChicken], ['Lombo suíno', pagePork], ['Costelinha acebolada', pageRibs], ['Ingredientes e medidas', pageMeasures], ['Modo de preparo', pageMethod],
 ] as const;
@@ -50,7 +53,7 @@ const extras = [
   { title: 'Mapa da Geladeira', image: vegetables, text: 'Top 15 verduras: saiba como organizar e aproveitar melhor os acompanhamentos.' },
 ];
 const faqs = [
-  ['Como vou receber meu livro?', 'Após a confirmação do pagamento, você recebe o livro e os 3 materiais extras em PDF pelo WhatsApp e por e-mail. O pagamento e a entrega ainda não estão conectados nesta demonstração.'],
+  ['Como vou receber meu livro?', 'Após a confirmação do pagamento, você recebe o livro e os 3 materiais extras em PDF pelo WhatsApp e por e-mail.'],
   ['Preciso instalar algum aplicativo?', 'Não! O material é em PDF e pode ser aberto no celular, tablet ou computador, sem um aplicativo especial.'],
   ['O pagamento é único ou tem mensalidade?', 'É um pagamento único de R$ 19,90. Não há mensalidade nem cobrança recorrente.'],
   ['Posso consultar as receitas sempre?', 'Sim. Depois de receber e salvar os PDFs, você pode consultar as receitas sempre que quiser.'],
@@ -63,7 +66,6 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
 }
 function Eyebrow({ children }: { children: ReactNode }) { return <p className="eyebrow">{children}</p>; }
 function Home() {
-  const [purchaseOpen, setPurchaseOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [sticky, setSticky] = useState(false);
   const [ready, setReady] = useState(false);
@@ -74,19 +76,19 @@ function Home() {
     scroll(); window.addEventListener('scroll', scroll, { passive: true });
     return () => window.removeEventListener('scroll', scroll);
   }, []);
-  const cta = (label = 'QUERO RECEBER MEU LIVRO', className = '') => <button type="button" className={`gold-button ${className}`} onClick={() => setPurchaseOpen(true)}>{label}<ArrowRight size={19} /></button>;
+  const cta = (label = 'QUERO RECEBER MEU LIVRO', className = '') => <a href={checkoutUrl} className={`gold-button ${className}`}>{label}<ArrowRight size={19} /></a>;
   return <main>
     <section className="hero-section">
+      <div className="hero-top-strip">Receba agora no WhatsApp <b>•</b> Pagamento único no Pix <b>•</b> Garantia de 7 dias.</div>
       <header className="site-header wrap">
         <a href="#inicio" className="brand" aria-label="Chef Clara Mendes — início"><ChefHat size={31} strokeWidth={1.4} /><span>Chef Clara <i>Mendes</i><small>RECEITAS FEITAS PARA A VIDA REAL</small></span></a>
-        <nav aria-label="Navegação principal"><a href="#livro">Conheça o livro</a><a href="#extras">Materiais extras</a><a href="#oferta" className="header-offer">QUERO MEU LIVRO <ArrowRight size={14} /></a></nav>
+        <nav aria-label="Navegação principal"><a href="#livro">Conheça o livro</a><a href="#extras">Materiais extras</a><a href={checkoutUrl} className="header-offer">QUERO MEU LIVRO <ArrowRight size={14} /></a></nav>
       </header>
       <div className="hero-grid wrap" id="inicio">
         <Reveal className="hero-copy">
           <div className="hero-pill"><span /> MAIS SABOR. MENOS GASTO.</div>
-          <h1>Pare de gastar com <em>carne cara</em><br />para comer bem!</h1>
-          <p className="hero-subtitle">+100 Receitas com Carnes Baratas,<br className="desktop-break" /> Macias e Suculentas para Fazer em Casa</p>
-          <p className="hero-description">Transforme cortes simples em pratos de dar água na boca.<br className="desktop-break" /> Sem complicação, sem ingredientes caros e com muito sabor.</p>
+          <h1>+100 Receitas para Transformar <em>Carnes Baratas</em> em Pratos Macios e Suculentos</h1>
+          <p className="hero-subtitle">Aprenda a preparar cada tipo de carne do jeito certo, com receitas simples de acém, paleta, músculo, carne moída e muito mais. Descubra como deixar cortes econômicos macios, saborosos e suculentos sem precisar comprar carnes caras.</p>
           <div className="hero-features"><span><CircleCheck /> Receitas fáceis</span><span><CircleCheck /> Cortes econômicos</span><span><CircleCheck /> Passo a passo</span></div>
           {cta()}
           <div className="hero-price">Livro + 3 extras por apenas <strong>R$ 19,90</strong><span>Pagamento único</span></div>
@@ -112,17 +114,16 @@ function Home() {
     </section>
 
     <section className="method-section section-space">
-      <div className="wrap"><Reveal className="section-heading"><Eyebrow>NÃO É A CARNE CARA. É O JEITO DE PREPARAR.</Eyebrow><h2>O segredo da maciez<br />está em <em>4 passos simples.</em></h2><p>Pequenos cuidados que fazem uma grande diferença no seu prato.</p></Reveal>
+      <div className="wrap"><Reveal className="section-heading"><Eyebrow>NÃO É A CARNE CARA. É O JEITO DE PREPARAR.</Eyebrow><h2>O segredo está em combinar <em>3 coisas:</em></h2></Reveal>
       <div className="method-grid">{[
-        ['Escolha do corte', 'Aprenda a escolher o corte certo para cada receita, sem pagar mais por isso.'],
-        ['Preparo e tempero', 'Valorize o sabor com temperos simples e um preparo sem complicação.'],
-        ['Corte contra as fibras', 'Um detalhe fácil que ajuda a deixar a carne mais macia a cada mordida.'],
-        ['Tempo e cozimento', 'Use o método e o tempo certos para chegar à textura que você procura.'],
-      ].map(([title, text], i) => <Reveal key={title} className="method-card"><span className="step-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p></Reveal>)}</div>
-      <div className="method-footer"><Sparkles size={18} /><span>Você não precisa ser chef. Só precisa do caminho certo.</span></div></div>
+        { title: '1. O corte certo', text: 'Conhecer a carne e escolher um corte adequado para o prato que você deseja preparar.', image: cut, alt: 'Cortes econômicos de carne bovina organizados com cebola e ervas' },
+        { title: '2. O preparo certo', text: 'Usar os ingredientes e a técnica de preparo adequados para cada tipo de carne.', image: prep, alt: 'Carne temperada com alho, cebola e temperos naturais' },
+        { title: '3. O cozimento certo', text: 'Respeitar o tempo e o ponto de cozimento necessários para conseguir uma carne macia e saborosa.', image: cook, alt: 'Carne cozida, macia e suculenta com molho em uma panela' },
+      ].map(({title, text, image, alt}, i) => <Reveal key={title} className="method-card"><div className="method-photo"><img src={image.url} width={1472} height={1104} loading="lazy" alt={alt} /><span className="step-number" aria-hidden="true">0{i + 1}</span></div><div className="method-copy"><h3>{title}</h3><p>{text}</p></div></Reveal>)}</div>
+      <Reveal className="method-product"><BookOpen size={30} /><h2>E é exatamente isso que você encontra <em>nas nossas receitas!</em></h2><p>Em vez de ficar procurando receitas aleatórias e tentando descobrir sozinho como preparar cada carne, você terá mais de 100 opções organizadas por tipo de corte, com ingredientes, medidas e instruções passo a passo.</p><a href="#conteudo" className="method-product-link">Conheça as receitas por tipo de corte <ArrowRight size={18} /></a></Reveal></div>
     </section>
 
-    <section className="benefits-section section-space"><div className="wrap benefits-layout"><Reveal className="benefits-intro"><Eyebrow>DO SEU JEITO. NO SEU DIA A DIA.</Eyebrow><h2>Mais carinho na mesa.<br /><em>Mais leveza no bolso.</em></h2><p>Para quem quer cozinhar bem de verdade,<br /> sem transformar a cozinha em um desafio.</p><a href="#conteudo" className="text-link">Veja tudo o que vem no livro <ArrowRight size={18} /></a></Reveal><div className="benefit-grid">{[
+    <section className="benefits-section section-space"><div className="wrap benefits-layout"><Reveal className="benefits-intro"><Eyebrow>DO SEU JEITO. NO SEU DIA A DIA.</Eyebrow><h2>Mais carinho na mesa.<br /><em>Mais leveza no bolso.</em></h2><p>Do corte ao cozimento, tenha um caminho claro para variar as refeições, ganhar confiança e economizar no dia a dia.</p><a href="#conteudo" className="text-link">Veja tudo o que vem no livro <ArrowRight size={18} /></a></Reveal><div className="benefit-grid">{[
       [Wallet, 'Economize sem abrir mão do sabor', 'Aproveite cortes acessíveis em receitas que surpreendem.'],
       [Utensils, 'Saia da rotina com facilidade', 'Um repertório novo para variar as refeições da semana.'],
       [Clock3, 'Cozinhe com mais confiança', 'Ingredientes, medidas e preparo explicados passo a passo.'],
@@ -135,11 +136,11 @@ function Home() {
 
     <section className="social-section section-space"><div className="wrap"><Reveal className="section-heading"><Eyebrow>DA COZINHA PARA A VIDA REAL</Eyebrow><h2>Quem cozinha, <em>conta.</em></h2><p>Este espaço é reservado às experiências reais de quem recebeu o material.</p></Reveal><div className="social-grid">{[1, 2, 3].map(n => <div className="social-placeholder" key={n}><MessageCircle size={24} strokeWidth={1.3} /><span>Seu próximo relato real aqui</span><p>Substituir por print real de cliente antes de publicar.</p></div>)}</div></div></section>
 
-    <section className="offer-section section-space" id="oferta"><div className="wrap offer-layout"><Reveal className="offer-intro"><Eyebrow>BOA COMIDA NÃO PRECISA CUSTAR CARO</Eyebrow><h2>Seu próximo prato<br />delicioso começa<br /><em>com uma boa escolha.</em></h2><p>Leve a coleção completa para sua cozinha<br /> e descubra o que os cortes simples podem fazer.</p><img src={hero.url} width={1536} height={1024} loading="lazy" alt="Coleção digital completa Chef Clara Mendes" /></Reveal><Reveal className="offer-card"><div className="offer-card-top"><ChefHat size={26} /><span>A COLEÇÃO COMPLETA</span></div><h3>+100 Receitas com<br />Carnes Baratas</h3><p className="offer-sub">Macias e Suculentas para Fazer em Casa</p><ul><li><Check /> Livro digital com 100 receitas</li><li><Check /> Cola do Açougue</li><li><Check /> 15 Molhos Caseiros</li><li><Check /> Mapa da Geladeira — Top 15 Verduras</li><li><Check /> Acesso no celular, tablet ou computador</li></ul><div className="price-label">TUDO ISSO POR APENAS</div><div className="big-price"><span>R$</span>19<small>,90</small></div><p className="payment-note">Pagamento único. Sem mensalidades.</p>{cta('QUERO GARANTIR MEU ACESSO')}<div className="offer-trust"><LockKeyhole size={13} /> Compra segura <span>•</span><ShieldCheck size={14} /> Garantia de 7 dias</div><p className="demo-note">Demonstração: pagamento e entrega ainda não conectados.</p></Reveal></div></section>
+    <section className="offer-section section-space" id="oferta"><div className="wrap offer-layout"><Reveal className="offer-intro"><Eyebrow>BOA COMIDA NÃO PRECISA CUSTAR CARO</Eyebrow><h2>Seu próximo prato<br />delicioso começa<br /><em>com uma boa escolha.</em></h2><p>Leve a coleção completa para sua cozinha<br /> e descubra o que os cortes simples podem fazer.</p><img src={hero.url} width={1536} height={1024} loading="lazy" alt="Coleção digital completa Chef Clara Mendes" /></Reveal><Reveal className="offer-card"><div className="offer-card-top"><ChefHat size={26} /><span>A COLEÇÃO COMPLETA</span></div><h3>+100 Receitas com<br />Carnes Baratas</h3><p className="offer-sub">Macias e Suculentas para Fazer em Casa</p><ul><li><Check /> Livro digital com 100 receitas</li><li><Check /> Cola do Açougue</li><li><Check /> 15 Molhos Caseiros</li><li><Check /> Mapa da Geladeira — Top 15 Verduras</li><li><Check /> Acesso no celular, tablet ou computador</li></ul><div className="price-label">TUDO ISSO POR APENAS</div><div className="big-price"><span>R$</span>19<small>,90</small></div><p className="payment-note">Pagamento único. Sem mensalidades.</p>{cta('QUERO GARANTIR MEU ACESSO')}<div className="offer-trust"><LockKeyhole size={13} /> Compra segura <span>•</span><ShieldCheck size={14} /> Garantia de 7 dias</div></Reveal></div></section>
 
     <section className="faq-section section-space"><div className="wrap faq-layout"><Reveal className="guarantee"><div className="guarantee-seal"><ShieldCheck size={38} strokeWidth={1.4} /><strong>7 DIAS</strong><span>DE GARANTIA</span></div><Eyebrow>PODE ESCOLHER COM TRANQUILIDADE</Eyebrow><h2>Seu sabor favorito.<br /><em>Sem preocupação.</em></h2><p>Você tem 7 dias para conhecer o material. Se não for para você, solicite o reembolso dentro desse prazo.</p></Reveal><Reveal className="faq-content"><Eyebrow>TUDO EXPLICADINHO</Eyebrow><h2>Ficou alguma dúvida?</h2><Accordion type="single" collapsible>{faqs.map(([question, answer], i) => <AccordionItem value={`faq-${i}`} key={question}><AccordionTrigger>{question}</AccordionTrigger><AccordionContent>{answer}</AccordionContent></AccordionItem>)}</Accordion></Reveal></div></section>
     <footer className="site-footer"><div className="wrap"><div className="brand"><ChefHat size={26} strokeWidth={1.4} /><span>Chef Clara <i>Mendes</i><small>MAIS SABOR NA SUA MESA.</small></span></div><p>© {2026} Chef Clara Mendes. Todos os direitos reservados.<br /><span>Produto digital. As imagens são representações ilustrativas do material.</span></p><a href="#inicio">Voltar ao início ↑</a></div></footer>
     {sticky && <motion.div className="mobile-buy" initial={{ y: 100 }} animate={{ y: 0 }} transition={{ type: 'spring', damping: 24 }}><div><small>LIVRO + 3 EXTRAS</small><strong>R$ 19,90</strong></div>{cta('QUERO RECEBER')}</motion.div>}
-    <Dialog open={purchaseOpen} onOpenChange={setPurchaseOpen}><DialogContent className="purchase-dialog"><Gift className="text-primary" size={30} /><DialogTitle>Seu livro está quase na sua cozinha!</DialogTitle><DialogDescription>Esta é uma demonstração da página. O link de pagamento ainda não foi conectado, por isso nenhuma compra ou entrega será realizada aqui.</DialogDescription><div className="dialog-product"><BookOpen size={22} /><span>Livro + 3 materiais extras<strong>R$ 19,90 • pagamento único</strong></span></div><button type="button" className="gold-button" onClick={() => setPurchaseOpen(false)}>CONTINUAR CONHECENDO <ArrowRight size={18} /></button></DialogContent></Dialog>
+
   </main>;
 }
