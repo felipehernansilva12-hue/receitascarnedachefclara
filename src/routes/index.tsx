@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, ChefHat, Check, CircleCheck, Clock3, Gift, Heart, Leaf, LockKeyhole, MessageCircle, Pause, Play, ShieldCheck, Utensils, Wallet } from 'lucide-react';
+import { ArrowRight, BookOpen, ChefHat, Check, CircleCheck, Clock3, Gift, Heart, Leaf, LockKeyhole, MessageCircle, ShieldCheck, Utensils, Wallet } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import cut from '@/assets/chef-cut.webp.asset.json';
 import prep from '@/assets/chef-prep.webp.asset.json';
@@ -67,15 +67,47 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
 function Eyebrow({ children }: { children: ReactNode }) { return <p className="eyebrow">{children}</p>; }
 function Home() {
   const [playing, setPlaying] = useState(false);
+  const vitrine = useRef<HTMLDivElement>(null);
+  const position = useRef(0);
+  const dragging = useRef(false);
+  const pointerX = useRef(0);
+  const reducedMotion = useRef(false);
   const [sticky, setSticky] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     setReady(true);
-    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => { reducedMotion.current = preference.matches; setPlaying(!preference.matches); };
+    updateMotion();
+    preference.addEventListener('change', updateMotion);
     const scroll = () => setSticky(window.scrollY > 450);
     scroll(); window.addEventListener('scroll', scroll, { passive: true });
-    return () => window.removeEventListener('scroll', scroll);
+    return () => { window.removeEventListener('scroll', scroll); preference.removeEventListener('change', updateMotion); };
   }, []);
+  useEffect(() => {
+    const element = vitrine.current;
+    if (!element) return;
+    let frame = 0;
+    let previous = 0;
+    const animate = (time: number) => {
+      const width = element.firstElementChild?.firstElementChild?.getBoundingClientRect().width ?? 0;
+      if (width > 0) {
+        if (playing && !dragging.current && !document.hidden && previous) {
+          position.current += Math.min(time - previous, 50) * .042;
+        }
+        if (!reducedMotion.current) {
+          position.current = width + ((position.current - width) % width + width) % width;
+        } else {
+          position.current = Math.max(0, Math.min(position.current, element.scrollWidth - element.clientWidth));
+        }
+        element.scrollLeft = position.current;
+      }
+      previous = time;
+      frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
   const cta = (label = 'QUERO RECEBER MEU LIVRO', className = '') => <a href={checkoutUrl} className={`gold-button ${className}`}>{label}<ArrowRight size={19} /></a>;
   return <main>
     <section className="hero-section">
@@ -106,10 +138,35 @@ function Home() {
 
     <section className="inside-section section-space" id="livro">
       <Reveal className="section-heading"><Eyebrow>UM GOSTINHO DO QUE TE ESPERA</Eyebrow><h2>Abra o livro. <em>Imagine o sabor.</em></h2><p>Receitas bem explicadas, ingredientes do dia a dia e fotos que dão vontade de ir pra cozinha.</p></Reveal>
-      <div className={`page-vitrine ${playing ? 'is-playing' : ''}`} onTouchStart={() => setPlaying(false)}>
-        <div className="page-track">{[0, 1].map(copy => <div className="page-group" key={copy} aria-hidden={copy === 1}>{pages.map(([name, image], index) => <figure key={name} className="recipe-page"><img src={image.url} width={1024} height={1536} loading="lazy" alt={copy === 0 ? `Página demonstrativa: ${name}` : ''} /><figcaption><span>{String(index + 1).padStart(2, '0')}</span>{name}</figcaption></figure>)}</div>)}</div>
+      <div ref={vitrine} className="page-vitrine" role="region" aria-label="Páginas do livro" tabIndex={0}
+        onPointerDown={event => {
+          if (event.button !== 0) return;
+          dragging.current = true;
+          pointerX.current = event.clientX;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          event.currentTarget.classList.add('is-dragging');
+        }}
+        onPointerMove={event => {
+          if (!dragging.current) return;
+          position.current += pointerX.current - event.clientX;
+          pointerX.current = event.clientX;
+        }}
+        onPointerUp={event => {
+          dragging.current = false;
+          event.currentTarget.classList.remove('is-dragging');
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+        }}
+        onPointerCancel={event => { dragging.current = false; event.currentTarget.classList.remove('is-dragging'); }}
+        onLostPointerCapture={event => { dragging.current = false; event.currentTarget.classList.remove('is-dragging'); }}
+        onKeyDown={event => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          setPlaying(false);
+          position.current += event.key === 'ArrowRight' ? 260 : -260;
+        }}>
+        <div className="page-track">{[0, 1, 2].map(copy => <div className="page-group" key={copy} aria-hidden={copy !== 0}>{pages.map(([name, image], index) => <figure key={name} className="recipe-page"><img src={image.url} width={1024} height={1536} loading="lazy" draggable={false} alt={copy === 0 ? `Página demonstrativa: ${name}` : ''} /><figcaption><span>{String(index + 1).padStart(2, '0')}</span>{name}</figcaption></figure>)}</div>)}</div>
       </div>
-      <div className="vitrine-note"><span><BookOpen size={15} /> Páginas demonstrativas do material</span>{ready && <button type="button" onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? 'Pausar vitrine' : 'Reproduzir vitrine'}</button>}</div>
+      <div className="vitrine-note"><span><BookOpen size={15} /> Arraste para explorar as páginas</span>{ready && <button type="button" onClick={() => setPlaying(p => !p)}>{playing ? 'Parar movimento' : 'Ativar movimento'}</button>}</div>
       <p className="sample-note">Imagens e receitas ilustrativas recriadas para esta apresentação.</p>
     </section>
 
