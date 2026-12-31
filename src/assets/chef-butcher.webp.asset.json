@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b24c555b-2c57-4c91-a0ef-7b6a1efbbe6c",
-  "project_id": "68034960-fee0-49c4-8498-944e36895b14",
-  "url": "/__l5e/assets-v1/b24c555b-2c57-4c91-a0ef-7b6a1efbbe6c/chef-butcher.webp",
-  "r2_key": "a/v1/68034960-fee0-49c4-8498-944e36895b14/b24c555b-2c57-4c91-a0ef-7b6a1efbbe6c/chef-butcher.webp",
-  "original_filename": "chef-butcher.webp",
-  "size": 227122,
   "content_type": "image/webp",
-  "created_at": "2026-12-28T21:30:42Z"
+  "created_at": "2026-12-28T21:30:42Z",
+  "original_filename": "chef-butcher.webp",
+  "project_id": "8beeef48-1b01-48f3-b2b4-417f4a63c128",
+  "r2_key": "a/v1/8beeef48-1b01-48f3-b2b4-417f4a63c128/b24c555b-2c57-4c91-a0ef-7b6a1efbbe6c/chef-butcher.webp",
+  "size": 227122,
+  "url": "/__l5e/assets-v1/b24c555b-2c57-4c91-a0ef-7b6a1efbbe6c/chef-butcher.webp",
+  "version": 1
 }

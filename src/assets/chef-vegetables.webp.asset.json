@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "289cefa8-7c8d-41c3-a499-9458cb2f031a",
-  "project_id": "68034960-fee0-49c4-8498-944e36895b14",
-  "url": "/__l5e/assets-v1/289cefa8-7c8d-41c3-a499-9458cb2f031a/chef-vegetables.webp",
-  "r2_key": "a/v1/68034960-fee0-49c4-8498-944e36895b14/289cefa8-7c8d-41c3-a499-9458cb2f031a/chef-vegetables.webp",
-  "original_filename": "chef-vegetables.webp",
-  "size": 226018,
   "content_type": "image/webp",
-  "created_at": "2026-12-28T21:30:43Z"
+  "created_at": "2026-12-28T21:30:43Z",
+  "original_filename": "chef-vegetables.webp",
+  "project_id": "8beeef48-1b01-48f3-b2b4-417f4a63c128",
+  "r2_key": "a/v1/8beeef48-1b01-48f3-b2b4-417f4a63c128/289cefa8-7c8d-41c3-a499-9458cb2f031a/chef-vegetables.webp",
+  "size": 226018,
+  "url": "/__l5e/assets-v1/289cefa8-7c8d-41c3-a499-9458cb2f031a/chef-vegetables.webp",
+  "version": 1
 }

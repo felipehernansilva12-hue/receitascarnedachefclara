@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "85ad7efd-a4ae-4876-a207-a34acb2eb176",
-  "project_id": "68034960-fee0-49c4-8498-944e36895b14",
-  "url": "/__l5e/assets-v1/85ad7efd-a4ae-4876-a207-a34acb2eb176/chef-sauces.webp",
-  "r2_key": "a/v1/68034960-fee0-49c4-8498-944e36895b14/85ad7efd-a4ae-4876-a207-a34acb2eb176/chef-sauces.webp",
-  "original_filename": "chef-sauces.webp",
-  "size": 200492,
   "content_type": "image/webp",
-  "created_at": "2026-12-28T21:30:43Z"
+  "created_at": "2026-12-28T21:30:43Z",
+  "original_filename": "chef-sauces.webp",
+  "project_id": "8beeef48-1b01-48f3-b2b4-417f4a63c128",
+  "r2_key": "a/v1/8beeef48-1b01-48f3-b2b4-417f4a63c128/85ad7efd-a4ae-4876-a207-a34acb2eb176/chef-sauces.webp",
+  "size": 200492,
+  "url": "/__l5e/assets-v1/85ad7efd-a4ae-4876-a207-a34acb2eb176/chef-sauces.webp",
+  "version": 1
 }
