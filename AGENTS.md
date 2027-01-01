@@ -34,3 +34,4 @@ use the editor.
 - Store media as imported Lovable Assets JSON pointers, because reference originals are not website content.
 - Define the forest-green, cream and gold visual system in styles.css; use semantic tokens in components to keep every section consistent.
 - Keep checkout unconnected until a real URL is supplied; never simulate a completed payment.
+- Gate Meta Pixel loading and each event on the shared advertising consent module, because analytics consent alone does not permit advertising and checkout is external.

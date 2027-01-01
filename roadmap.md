@@ -5,4 +5,6 @@
 - [x] Conferir desktop e celular.
 - [ ] Substituir espaços de prova social — aguarda prints reais do usuário.
 
-- [ ] Acelerar carrossel automático e permitir arraste no computador e celular.
+- [x] Acelerar carrossel automático e permitir arraste no computador e celular.
+
+- [x] Adicionar Pixel da Meta 1468018694771221 com consentimento e testar PageView.

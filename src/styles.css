@@ -95,3 +95,12 @@ h1,h2,h3,p { margin:0; } h1,h2,h3 { font-family:var(--font-serif); font-weight:5
  .method-product p { font-size:13px; }
  .method-product-link { font-size:11px; }
 }
+.cookie-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:22px; padding:18px 24px; background:var(--primary); color:var(--primary-foreground); font-size:11px; }
+.cookie-footer button { color:inherit; background:none; border:0; font:inherit; text-decoration:underline; min-height:44px; }
+.cookie-panel { border-radius:14px; max-width:min(480px,calc(100vw - 32px)); color:var(--foreground); }
+.cookie-panel p,.cookie-panel a { font-size:12px; line-height:1.7; }
+.cookie-row { display:flex; align-items:center; justify-content:space-between; gap:20px; font-size:12px; }
+.privacy-page { padding-block:65px; max-width:850px; }
+.privacy-page h1 { font-size:38px; margin-bottom:30px; }
+.privacy-page p { margin-bottom:22px; font-size:14px; }
+.privacy-page a { color:var(--primary); text-decoration:underline; }

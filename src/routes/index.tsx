@@ -77,7 +77,7 @@ function Home() {
   useEffect(() => {
     setReady(true);
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateMotion = () => { reducedMotion.current = preference.matches; setPlaying(!preference.matches); };
+    const updateMotion = () => { reducedMotion.current = preference.matches; if (preference.matches) position.current = 0; setPlaying(!preference.matches); };
     updateMotion();
     preference.addEventListener('change', updateMotion);
     const scroll = () => setSticky(window.scrollY > 450);
